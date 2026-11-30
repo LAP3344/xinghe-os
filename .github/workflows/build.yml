@@ -12,10 +12,10 @@ jobs:
       - name: 检出代码
         uses: actions/checkout@v4
 
-      - name: 安装 live-build
+      - name: 安装 live-build 与 Debian 密钥环
         run: |
           sudo apt-get update
-          sudo apt-get install -y live-build xorriso mtools squashfs-tools
+          sudo apt-get install -y live-build xorriso mtools squashfs-tools debian-archive-keyring
 
       - name: 配置并构建
         run: |
