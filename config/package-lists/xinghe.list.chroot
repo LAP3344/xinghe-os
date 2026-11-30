@@ -36,7 +36,6 @@ winbind
 # --- Wine 图形/字体支持 ---
 libwine
 fonts-wine
-ttf-mscorefonts-installer
 
 # --- 常用工具 ---
 curl
