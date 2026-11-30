@@ -39,7 +39,6 @@ pulseaudio-module-bluetooth
 alsa-utils
 pavucontrol
 xfce4-pulseaudio-plugin
-firmware-alsa
 
 # --- 浏览器 ---
 firefox-esr
