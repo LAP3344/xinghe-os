@@ -15,7 +15,6 @@ lb config noauto \
     --iso-preparer "Xinghe OS Team" \
     --iso-publisher "Xinghe OS" \
     --iso-volume "Xinghe OS 1.0 Galaxy" \
-    --image-name xinghe-os \
     --cache true \
     --parent-distribution bookworm \
     "$@"
