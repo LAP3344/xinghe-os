@@ -8,20 +8,26 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
     steps:
+      - name: 安装构建依赖
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            live-build xorriso mtools squashfs-tools \
+            ca-certificates git
+
       - name: 检出代码
         uses: actions/checkout@v4
 
-      - name: 安装 live-build 与 Debian 密钥环
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build xorriso mtools squashfs-tools debian-archive-keyring
+      - name: 赋予脚本执行权限
+        run: chmod +x auto/config config/hooks/normal/*.hook.chroot
 
-      - name: 配置并构建
+      - name: 构建 ISO
         run: |
-          sudo chmod +x auto/config config/hooks/normal/*.hook.chroot
-          sudo lb config
-          sudo lb build
+          lb config
+          lb build
 
       - name: 重命名产物
         run: |
