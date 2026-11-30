@@ -25,6 +25,14 @@ network-manager-gnome
 wireless-tools
 wpasupplicant
 
+# --- 网卡固件（老电脑 Wi-Fi 关键）---
+firmware-realtek
+firmware-iwlwifi
+firmware-brcm80211
+firmware-atheros
+firmware-linux-free
+firmware-linux-nonfree
+
 # --- 浏览器 ---
 firefox-esr
 
@@ -42,6 +50,9 @@ curl
 wget
 git
 htop
+ethtool
+net-tools
+dnsutils
 unzip
 p7zip-full
 gparted
