@@ -1,0 +1,21 @@
+#!/bin/sh
+# 星河 OS - live-build 配置
+# 基于 Debian bookworm，XFCE 桌面，集成 Wine 兼容层
+
+set -e
+
+lb config noauto \
+    --distribution bookworm \
+    --architectures amd64 \
+    --binary-images iso-hybrid \
+    --debian-installer live \
+    --archive-areas "main contrib non-free non-free-firmware" \
+    --bootappend-live "boot=live components locales=zh_CN.UTF-8 keyboard-layouts=us" \
+    --iso-application "Xinghe OS" \
+    --iso-preparer "Xinghe OS Team" \
+    --iso-publisher "Xinghe OS" \
+    --iso-volume "Xinghe OS 1.0 Galaxy" \
+    --image-name xinghe-os \
+    --cache true \
+    --parent-distribution bookworm \
+    "$@"

@@ -1,0 +1,49 @@
+# 星河 OS 核心软件包清单
+# 基础系统 + 极简现代桌面 + Windows 应用兼容层
+
+# --- 本地化 ---
+locales
+fonts-noto-cjk
+fonts-noto-core
+
+# --- XFCE 桌面（轻量、极简、现代）---
+xfce4
+xfce4-terminal
+xfce4-settings
+xfce4-session
+xfconf
+thunar
+xfwm4
+
+# --- 显示管理器 ---
+lightdm
+lightdm-gtk-greeter
+
+# --- 网络 ---
+network-manager
+network-manager-gnome
+wireless-tools
+wpasupplicant
+
+# --- 浏览器 ---
+firefox-esr
+
+# --- Windows 应用兼容层 ---
+wine
+wine64
+winbind
+
+# --- Wine 图形/字体支持 ---
+libwine
+fonts-wine
+ttf-mscorefonts-installer
+
+# --- 常用工具 ---
+curl
+wget
+git
+htop
+unzip
+p7zip-full
+gparted
+xdg-utils

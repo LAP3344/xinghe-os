@@ -1,0 +1,59 @@
+#!/bin/sh
+# 星河 OS - Wine 兼容层预配置
+# 让 Windows 应用开箱可跑，用户无需手动初始化
+
+set -e
+
+for USER_HOME in /home/user /etc/skel; do
+    [ -d "$USER_HOME" ] || continue
+
+    # 创建 Wine 前缀目录（WINEPREFIX 默认 ~/.wine）
+    mkdir -p "$USER_HOME/.wine"
+
+    # Wine 首次运行配置：跳过 mono/gecko 下载提示，设为 Windows 10 模式
+    WINE_CONF="$USER_HOME/.wine/user.reg"
+    if [ ! -f "$WINE_CONF" ]; then
+        cat > "$WINE_CONF" <<'EOF'
+WINE_REGISTRY
+
+[Software\\Wine\\WinVer] 16777619
+"Version"="win10"
+"MajorVersion"=dword:0000000a
+"MinorVersion"=dword:00000000
+"BuildNumber"=dword:0000a028
+"WindowsVersion"=dword:0000000a
+
+[Control Panel\\Desktop]
+"LogPixels"=dword:00000060
+EOF
+    fi
+
+    # 创建桌面快捷方式：运行 Windows 程序
+    mkdir -p "$USER_HOME/Desktop"
+    cat > "$USER_HOME/Desktop/运行Windows程序.desktop" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=运行 Windows 程序 (.exe)
+Comment=用 Wine 运行 Windows 应用
+Exec=xdg-open %f
+Icon=wine
+Terminal=false
+Categories=Utility;
+MimeType=application/x-ms-dos-executable;
+EOF
+
+    if [ -d /home/user ]; then
+        chown -R user:user "$USER_HOME/.wine" "$USER_HOME/Desktop" 2>/dev/null || true
+    fi
+done
+
+# 注册 .exe 文件关联到 Wine
+mkdir -p /etc/skel/.local/share/applications
+cat > /etc/skel/.local/share/applications/wine-launcher.desktop <<'EOF'
+[Desktop Entry]
+Name=Wine Windows Program Loader
+Exec=wine %f
+Type=Application
+MimeType=application/x-ms-dos-executable;
+NoDisplay=true
+EOF

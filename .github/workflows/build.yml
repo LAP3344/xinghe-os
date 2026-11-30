@@ -1,0 +1,37 @@
+name: 构建星河 OS ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build xorriso mtools squashfs-tools
+
+      - name: 配置并构建
+        run: |
+          sudo chmod +x auto/config config/hooks/normal/*.hook.chroot
+          sudo lb config
+          sudo lb build
+
+      - name: 重命名产物
+        run: |
+          ISO=$(ls -1 *.iso | head -1)
+          mv "$ISO" "xinghe-os-1.0-galaxy-amd64.iso"
+          ls -lh *.iso
+
+      - name: 上传 ISO 产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: xinghe-os-iso
+          path: "*.iso"
+          retention-days: 30
